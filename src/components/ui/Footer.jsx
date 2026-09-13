@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 
 /**
  * Footer component - Responsive footer for all screen sizes
@@ -33,9 +34,9 @@ const Footer = ({ onOpenHelp = null, onHighlightNavbar = null }) => {
           <h3 className="footer-heading">Quick Links</h3>
           <ul className="footer-links">
             <li>
-              <a href="https://combinechess.games" className="footer-link">
+              <Link href="/" className="footer-link">
                 🏠 Home
-              </a>
+              </Link>
             </li>
             <li>
               <button

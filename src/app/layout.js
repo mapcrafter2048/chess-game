@@ -19,14 +19,16 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://combinechess.games"),
+  metadataBase: new URL("https://www.mergechess.org"),
   title: {
-    default: "Combine Chess - Merge & Split Pieces Online Game",
-    template: "%s | Combine Chess",
+    default: "Merge Chess - Merge & Split Pieces Online Game",
+    template: "%s | Merge Chess",
   },
   description:
-    "Play Combine Chess online! An innovative chess variant where you can merge pieces (Rook+Bishop, Knight+Rook) and split them tactically. Features AI engine & real-time P2P multiplayer.",
+    "Play Merge Chess online! An innovative chess variant where you can merge pieces (Rook+Bishop, Knight+Rook) and split them tactically. Features AI engine & real-time P2P multiplayer.",
   keywords: [
+    "merge chess",
+    "merge chess game",
     "combine chess",
     "combine chess game",
     "chess combine pieces",
@@ -43,9 +45,9 @@ export const metadata = {
     "WebRTC chess",
     "strategy game",
   ],
-  authors: [{ name: "Combine Chess" }],
-  creator: "Combine Chess",
-  publisher: "Combine Chess",
+  authors: [{ name: "Merge Chess" }],
+  creator: "Merge Chess",
+  publisher: "Merge Chess",
   robots: {
     index: true,
     follow: true,
@@ -59,20 +61,20 @@ export const metadata = {
   },
   manifest: "/manifest.json",
   alternates: {
-    canonical: "https://combinechess.games/",
+    canonical: "https://www.mergechess.org/",
   },
   openGraph: {
-    title: "Combine Chess – Merge & Split Pieces Game",
+    title: "Merge Chess – Merge & Split Pieces Game",
     description:
       "Play an innovative chess variant where you merge and split pieces! Features AI difficulty levels and real-time peer-to-peer multiplayer.",
     type: "website",
-    url: "https://combinechess.games/",
-    siteName: "Combine Chess",
+    url: "https://www.mergechess.org/",
+    siteName: "Merge Chess",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Combine Chess – Merge & Split Pieces Game",
+    title: "Merge Chess – Merge & Split Pieces Game",
     description: "Innovative chess variant with piece merging, AI engine & P2P multiplayer.",
   },
 };
@@ -83,19 +85,20 @@ export default function RootLayout({ children }) {
     "@graph": [
       {
         "@type": "WebSite",
-        name: "Combine Chess",
-        url: "https://combinechess.games/",
+        name: "Merge Chess",
+        alternateName: "Combine Chess",
+        url: "https://www.mergechess.org/",
         description:
           "Innovative chess variant where you can merge and split pieces. Play against AI or real players online.",
         inLanguage: "en",
         publisher: {
           "@type": "Organization",
-          name: "Combine Chess",
+          name: "Merge Chess",
         },
       },
       {
         "@type": "SoftwareApplication",
-        name: "Combine Chess",
+        name: "Merge Chess",
         applicationCategory: "GameApplication",
         operatingSystem: "Any",
         offers: {
@@ -104,7 +107,7 @@ export default function RootLayout({ children }) {
           priceCurrency: "USD",
         },
         description:
-          "Play Combine Chess online! Merge pieces like Rook+Bishop or Knight+Rook and split them for tactical advantage. Features AI engine and real-time P2P multiplayer.",
+          "Play Merge Chess online! Merge pieces like Rook+Bishop or Knight+Rook and split them for tactical advantage. Features AI engine and real-time P2P multiplayer.",
       },
     ],
   };

@@ -1,12 +1,5 @@
 User-agent: *
 Allow: /
 
-# Allow all major search engine crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# Primary sitemap
-Sitemap: https://combinechess.games/sitemap.xml
+# Both domains serve the game; Merge Chess is the preferred search domain.
+Sitemap: https://www.mergechess.org/sitemap.xml
