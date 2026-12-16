@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback, useRef } from "react";
 
 /**
  * Hook to handle rematch functionality: request, accept, decline, and related state.
@@ -18,12 +18,13 @@ const useRematch = ({
   sendDisconnectNotification = null,
   selectedTimeControl = null,
 }) => {
-  // Rematch dialog state
-  const [rematchState, setRematchState] = useState({
-    isOpen: false,
-    requestFrom: null,
-    proposedTimer: null, // Timer proposed by the requester
-  });
+  // Accepting or declining clears the request in the shared game state.
+  const incoming = gameState.rematchRequest && gameState.rematchRequest !== playerColor;
+  const rematchState = {
+    isOpen: Boolean(incoming),
+    requestFrom: incoming ? gameState.rematchRequest : null,
+    proposedTimer: incoming ? gameState.rematchTimer || null : null,
+  };
 
   // Ref to track if we're showing the "connection ended" message
   const connectionEndedMsgRef = useRef(false);
@@ -39,22 +40,8 @@ const useRematch = ({
     setMessage(`Rematch requested with ${selectedTimeControl || "current"} timer... waiting for opponent.`);
   }, [gameState, playerColor, selectedTimeControl, updateGameState, setMessage]);
 
-  // Listen for incoming rematch requests
-  useEffect(() => {
-    if (gameState.rematchRequest && gameState.rematchRequest !== playerColor) {
-      // Opponent requested rematch - include their proposed timer
-      setRematchState({ 
-        isOpen: true, 
-        requestFrom: gameState.rematchRequest,
-        proposedTimer: gameState.rematchTimer || null,
-      });
-    }
-  }, [gameState.rematchRequest, gameState.rematchTimer, playerColor]);
-
   // Handle Accept Rematch
   const handleAcceptRematch = useCallback(() => {
-    setRematchState({ isOpen: false, requestFrom: null, proposedTimer: null });
-
     // Clear any pending idle timeout
     if (clearIdleTimeout) {
       clearIdleTimeout();
@@ -68,7 +55,6 @@ const useRematch = ({
 
   // Handle Decline Rematch
   const handleDeclineRematch = useCallback(() => {
-    setRematchState({ isOpen: false, requestFrom: null, proposedTimer: null });
     setMessage("Rematch declined. Disconnecting...");
 
     // Sync decline to opponent

@@ -107,18 +107,12 @@ const Navbar = ({
     cancelCall,
   } = webRTC;
 
-  // Track previous connection state to handle automatic input clearing
-  const wasConnectedRef = useRef(false);
-
-  useEffect(() => {
-    if (isConnected) {
-      wasConnectedRef.current = true;
-    } else if (wasConnectedRef.current) {
-      // We were connected, now we are not (disconnected/left)
-      setReceiverIdInput("");
-      wasConnectedRef.current = false;
-    }
-  }, [isConnected]);
+  // Reset the join field on disconnect, including a remote departure.
+  const [wasConnected, setWasConnected] = useState(isConnected);
+  if (wasConnected !== isConnected) {
+    setWasConnected(isConnected);
+    if (!isConnected) setReceiverIdInput("");
+  }
 
   // Fallback for failed attempts
   useEffect(() => {
@@ -134,10 +128,15 @@ const Navbar = ({
     }
   }, [connectionState]);
 
-  // React to highlightTarget prop: open mobile menu and auto-clear after 2s
+  // Open once per highlight so a manual close survives parent re-renders.
+  const [previousHighlight, setPreviousHighlight] = useState(null);
+  if (previousHighlight !== highlightTarget) {
+    setPreviousHighlight(highlightTarget);
+    if (highlightTarget) setMobileMenuOpen(true);
+  }
+
   useEffect(() => {
     if (highlightTarget) {
-      setMobileMenuOpen(true);
       const timer = setTimeout(() => {
         onClearHighlight?.();
       }, 2000);
