@@ -80,13 +80,14 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  // Only the public Web Analytics site token belongs in the browser.
+  const analyticsToken = process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
         name: "Merge Chess",
-        alternateName: "Combine Chess",
         url: "https://www.mergechess.org/",
         description:
           "Innovative chess variant where you can merge and split pieces. Play against AI or real players online.",
@@ -123,6 +124,13 @@ export default function RootLayout({ children }) {
         />
         <SpeedInsights />
         {children}
+        {process.env.VERCEL_ENV === "production" && analyticsToken && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+          />
+        )}
       </body>
     </html>
   );

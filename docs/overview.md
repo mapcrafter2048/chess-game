@@ -6,9 +6,7 @@
 
 **Developers:** helim9 & mapcrafter2048
 
-**Live Deployment:**
-- [p2p-chess.tech](https://p2p-chess.tech)
-- [combinechess.games](https://combinechess.games)
+**Live deployment** · [mergechess.org](https://www.mergechess.org)
 
 ## Introduction
 
@@ -471,9 +469,7 @@ Centralized state management with immutable updates:
 
 ## Deployment
 
-The application is deployed on Vercel and accessible at two domains:
-- [p2p-chess.tech](https://p2p-chess.tech)
-- [combinechess.games](https://combinechess.games)
+Vercel serves the game at [mergechess.org](https://www.mergechess.org).
 
 **Deployment Configuration**
 - Environment variables configured in Vercel dashboard

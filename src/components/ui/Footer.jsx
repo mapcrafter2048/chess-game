@@ -5,7 +5,7 @@ import Link from "next/link";
 
 /**
  * Footer component - Responsive footer for all screen sizes
- * Contains: Logo, contact emails, social links, extra fields, copyright
+ * Contains: Logo, contact email, social links, extra fields, copyright
  */
 const Footer = ({ onOpenHelp = null, onHighlightNavbar = null }) => {
   const currentYear = new Date().getFullYear();
@@ -110,26 +110,14 @@ const Footer = ({ onOpenHelp = null, onHighlightNavbar = null }) => {
           <ul className="footer-links">
             <li>
               <a
-                href="mailto:aadish.jinesh.jain@gmail.com"
+                href="mailto:mergechess@gmail.com"
                 className="footer-link"
               >
                 <svg className="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
-                <span className="footer-email-text">aadish.jinesh.jain@gmail.com</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="mailto:adityakshitiz2017@gmail.com"
-                className="footer-link"
-              >
-                <svg className="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-                <span className="footer-email-text">adityakshitiz2017@gmail.com</span>
+                <span className="footer-email-text">mergechess@gmail.com</span>
               </a>
             </li>
           </ul>
@@ -140,7 +128,7 @@ const Footer = ({ onOpenHelp = null, onHighlightNavbar = null }) => {
       {/* <div className="footer-bottom">
         <div className="footer-bottom-content">
           <span className="footer-copyright">
-            © {currentYear} Combine Chess. All rights reserved.
+            © {currentYear} Merge Chess. All rights reserved.
           </span>
           <div className="footer-bottom-links">
             <a href="#" className="footer-bottom-link">Privacy Policy</a>
