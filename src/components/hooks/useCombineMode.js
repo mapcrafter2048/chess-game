@@ -26,12 +26,11 @@ import {
  */
 export const useCombineMode = (gameState, setGameState, setMessage) => {
   const [combineMode, setCombineMode] = useState(false);
-  const [eligiblePairs, setEligiblePairs] = useState([]);
   const [combineAnchor, setCombineAnchor] = useState(null);
   const [eligiblePartners, setEligiblePartners] = useState([]);
 
   // Memoize eligible pairs calculation
-  const memoizedEligiblePairs = useMemo(() => {
+  const eligiblePairs = useMemo(() => {
     return findEligiblePairs(gameState.board, gameState.currentTurn);
   }, [gameState.board, gameState.currentTurn]);
 
@@ -39,7 +38,6 @@ export const useCombineMode = (gameState, setGameState, setMessage) => {
   const exitCombineMode = useCallback(
     (preserveMessage = false) => {
       setCombineMode(false);
-      setEligiblePairs([]);
       setCombineAnchor(null);
       setEligiblePartners([]);
       if (!preserveMessage) {
@@ -49,33 +47,17 @@ export const useCombineMode = (gameState, setGameState, setMessage) => {
     [gameState.currentTurn, setMessage]
   );
 
-  // Update eligible pairs when board or turn changes
+  // Cancel the pending exit if a new position makes the mode valid again.
   useEffect(() => {
-    if (combineMode) {
-      const pairs = memoizedEligiblePairs;
-      setEligiblePairs(pairs);
-
-      if (pairs.length === 0) {
-        setMessage(
-          announceError("No eligible pieces to combine. Exiting Combine Mode.")
-        );
-        setTimeout(() => {
-          exitCombineMode(true);
-        }, 100);
-      }
-    }
-  }, [
-    gameState.board,
-    gameState.currentTurn,
-    combineMode,
-    exitCombineMode,
-    memoizedEligiblePairs,
-    setMessage,
-  ]);
+    if (!combineMode || eligiblePairs.length) return;
+    setMessage(announceError("No eligible pieces to combine. Exiting Combine Mode."));
+    const timer = setTimeout(() => exitCombineMode(true), 100);
+    return () => clearTimeout(timer);
+  }, [combineMode, eligiblePairs, exitCombineMode, setMessage]);
 
   // Enter combine mode
   const enterCombineMode = useCallback((initialPiece = null) => {
-    const pairs = memoizedEligiblePairs;
+    const pairs = eligiblePairs;
 
     if (pairs.length === 0) {
       setMessage(announceError("No eligible pieces to combine!"));
@@ -83,7 +65,6 @@ export const useCombineMode = (gameState, setGameState, setMessage) => {
     }
 
     setCombineMode(true);
-    setEligiblePairs(pairs);
     
     // If entered with a specific piece (long press)
     if (initialPiece) {
@@ -123,7 +104,7 @@ export const useCombineMode = (gameState, setGameState, setMessage) => {
     }
     
     return true;
-  }, [memoizedEligiblePairs, setMessage, gameState.board, gameState.currentTurn]);
+  }, [eligiblePairs, setMessage, gameState.board, gameState.currentTurn]);
 
   // Execute combination
   const executeCombine = useCallback(
@@ -305,6 +286,7 @@ export const useCombineMode = (gameState, setGameState, setMessage) => {
     },
     [
       gameState.board,
+      gameState.currentTurn,
       combineAnchor,
       eligiblePairs,
       eligiblePartners,
@@ -345,7 +327,7 @@ export const useCombineMode = (gameState, setGameState, setMessage) => {
 
   return {
     combineMode,
-    eligiblePairs: memoizedEligiblePairs,
+    eligiblePairs,
     combineAnchor,
     eligiblePartners,
     enterCombineMode,

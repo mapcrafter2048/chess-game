@@ -34,10 +34,8 @@ export const useDeCombineMode = (gameState, setGameState, setMessage) => {
     isLocalMode: false, // true = double-tap (no modal), false = button (with modal)
   });
 
-  const [eligibleHybrids, setEligibleHybrids] = useState([]);
-
   // Memoize eligible hybrids for de-combine
-  const memoizedEligibleHybrids = useMemo(() => {
+  const eligibleHybrids = useMemo(() => {
     return findPlayerHybrids(gameState.board, gameState.currentTurn);
   }, [gameState.board, gameState.currentTurn]);
 
@@ -53,7 +51,6 @@ export const useDeCombineMode = (gameState, setGameState, setMessage) => {
         isConfirmOpen: false,
         isLocalMode: false,
       });
-      setEligibleHybrids([]);
       if (!preserveMessage) {
         setMessage(announceTurn(gameState.currentTurn));
       }
@@ -61,33 +58,17 @@ export const useDeCombineMode = (gameState, setGameState, setMessage) => {
     [gameState.currentTurn, setMessage]
   );
 
-  // Update eligible hybrids when board or turn changes
+  // Cancel the pending exit if a new position makes the mode valid again.
   useEffect(() => {
-    if (deCombine.mode) {
-      const hybrids = memoizedEligibleHybrids;
-      setEligibleHybrids(hybrids);
-
-      if (hybrids.length === 0) {
-        setMessage(
-          announceError("No hybrid pieces available to De-Combine. Exiting.")
-        );
-        setTimeout(() => {
-          exitDeCombineMode(true);
-        }, 100);
-      }
-    }
-  }, [
-    gameState.board,
-    gameState.currentTurn,
-    deCombine.mode,
-    exitDeCombineMode,
-    memoizedEligibleHybrids,
-    setMessage,
-  ]);
+    if (!deCombine.mode || eligibleHybrids.length) return;
+    setMessage(announceError("No hybrid pieces available to De-Combine. Exiting."));
+    const timer = setTimeout(() => exitDeCombineMode(true), 100);
+    return () => clearTimeout(timer);
+  }, [deCombine.mode, eligibleHybrids, exitDeCombineMode, setMessage]);
 
   // Enter de-combine mode
   const enterDeCombineMode = useCallback((initialPiece = null) => {
-    const hybrids = memoizedEligibleHybrids;
+    const hybrids = eligibleHybrids;
 
     if (hybrids.length === 0) {
       setMessage(announceError("No hybrid pieces available to De-Combine."));
@@ -143,9 +124,8 @@ export const useDeCombineMode = (gameState, setGameState, setMessage) => {
     }
     
     setDeCombine(newState);
-    setEligibleHybrids(hybrids);
     return true;
-  }, [memoizedEligibleHybrids, setMessage, gameState.board]);
+  }, [eligibleHybrids, setMessage, gameState.board]);
 
   // Handle de-combine mode clicks
   const handleDeCombineClick = useCallback(
@@ -454,7 +434,7 @@ export const useDeCombineMode = (gameState, setGameState, setMessage) => {
 
   return {
     deCombine,
-    eligibleHybrids: memoizedEligibleHybrids,
+    eligibleHybrids,
     enterDeCombineMode,
     exitDeCombineMode,
     handleDeCombineClick,
