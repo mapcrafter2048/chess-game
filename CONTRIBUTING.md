@@ -34,3 +34,14 @@ For a release, use an annotated tag such as `v1.2.3` on the verified commit.
 Increment major for incompatible changes, minor for compatible features,
 and patch for fixes. Push only the intended tag. See [history](HISTORY.md)
 for the preserved development milestones.
+
+## GitHub deployment history
+
+The Deployment cleanup workflow runs daily at 03:47 IST (22:17 UTC).
+It keeps the newest three successful Production records and two successful
+Preview records created by Vercel. It removes inactive records and failures
+at least seven days old. Unfinished and unknown statuses are skipped.
+This affects GitHub history only. Vercel builds and rollback options stay intact.
+
+To inspect candidates, run **Actions → Deployment cleanup → Run workflow**
+on `main` with the dry run option checked. Clear it to apply the cleanup.
