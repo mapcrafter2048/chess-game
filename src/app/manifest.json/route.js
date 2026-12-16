@@ -1,20 +1,11 @@
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
 
-export async function GET() {
-  const headersList = await headers();
-  const host = headersList.get("host") || "";
-
-  const isMergeChess = host.includes("mergechess.org");
-
+export function GET() {
   const manifest = {
-    name: isMergeChess
-      ? "Merge Chess – Merge & Split Pieces Game"
-      : "Combine Chess – Merge & Split Pieces Game",
-    short_name: isMergeChess ? "Merge Chess" : "Combine Chess",
-    description: isMergeChess
-      ? "Play an innovative chess variant online: merge & split pieces, AI engine, and peer-to-peer multiplayer."
-      : "Play an innovative chess variant online: combine & split pieces, AI engine, and peer-to-peer multiplayer.",
+    name: "Merge Chess – Merge & Split Pieces Game",
+    short_name: "Merge Chess",
+    description:
+      "Play an innovative chess variant online: merge & split pieces, AI engine, and peer-to-peer multiplayer.",
     start_url: "/",
     display: "standalone",
     background_color: "#0d0d0d",

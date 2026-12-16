@@ -2,7 +2,7 @@
 
 A modern, feature-rich chess application featuring real-time peer-to-peer multiplayer gameplay, AI opponents, and an innovative piece combination system. Built with Next.js and WebRTC technology.
 
-**Play here:** [mergechess.org](https://www.mergechess.org) | [combinechess.games](https://combinechess.games)
+**Play here:** [mergechess.org](https://www.mergechess.org)
 
 **Developed by:** helim9 & mapcrafter2048
 
@@ -172,9 +172,7 @@ Chess-game/
 
 ## Deployment
 
-The application is deployed on Vercel and accessible at:
-- [p2p-chess.tech](https://p2p-chess.tech)
-- [combinechess.games](https://combinechess.games)
+Vercel serves the game at [mergechess.org](https://www.mergechess.org).
 
 ## Documentation
 
@@ -201,27 +199,14 @@ Built with modern web technologies:
 
 **Developed by helim9 & mapcrafter2048**
 
-## Search indexing and domains
+## Domain and analytics
 
-Both domains serve the game. `https://www.mergechess.org/` is the preferred
-search URL: the canonical metadata, structured data, Open Graph URL and sitemap
-all point to it. The www hostname matches the current hosting redirect. Google
-may show only one domain because both serve the same content.
+`mergechess.org` redirects to `https://www.mergechess.org/`. Use the www URL
+for canonical metadata, Open Graph, structured data and the [sitemap](https://www.mergechess.org/sitemap.xml).
+Verify the domain in Google Search Console and submit the sitemap there.
 
-After deploying these changes:
-
-1. Keep both domains attached to the Vercel project and serving the application.
-2. In Vercel domain settings, use permanent (308) redirects from each bare domain
-   to its own www hostname; the live redirects were temporary (307) during diagnosis.
-3. Verify the `mergechess.org` Domain property in Google Search Console using the
-   DNS TXT record provided by Google, if it is not already verified.
-4. Submit `https://www.mergechess.org/sitemap.xml` in that property's Sitemaps page.
-5. Inspect `https://www.mergechess.org/`, run Test Live URL, and request indexing.
-6. After Google recrawls, check the Google-selected canonical in URL Inspection.
-
-The live homepage should return HTTP 200, allow indexing, and declare
-`https://www.mergechess.org` (with or without the trailing slash) as canonical.
-Do not request a Change of Address unless intentionally migrating the old domain.
-Submitting a sitemap or requesting indexing does not guarantee inclusion or a
-specific timeline. If exclusion persists, record the exact Page indexing reason
-and Google-selected canonical from Search Console before making further changes.
+Cloudflare provides DNS. Vercel serves the site and collects Web Analytics.
+For optional Cloudflare Web Analytics, add `www.mergechess.org` in Web Analytics,
+copy only the public site token from the manual JavaScript snippet into the
+Vercel production variable `CLOUDFLARE_WEB_ANALYTICS_TOKEN`, and redeploy.
+Keep API credentials out of this variable. The beacon is omitted from previews.
